@@ -1,0 +1,9 @@
+node_modules/
+# 렌더 결과물과 작업 캐시는 커밋하지 않는다
+*.mp4
+*.mov
+*.webm
+.hyperframes/
+output/
+# video/hf가 CLI 동봉본에서 복사하는 GSAP (커밋하지 않음)
+projects/*/assets/vendor/

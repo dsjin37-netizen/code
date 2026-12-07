@@ -1,0 +1,108 @@
+# 교육 영상 제작 (HyperFrames)
+
+교육 자료(강의안, 개념 설명, 공식, 도표, 과정)를 HTML·CSS 애니메이션으로 짜서 MP4로 렌더한다. HeyGen이 만든 오픈소스 [HyperFrames](https://github.com/heygen-com/hyperframes)(Apache-2.0)를 쓴다.
+
+## 구성
+
+| 경로 | 내용 |
+|---|---|
+| `video/hf` | CLI 래퍼. 고정 버전 실행, 텔레메트리·자동 업데이트 끄기, GSAP 오프라인 사본 준비 |
+| `video/package.json`, `package-lock.json` | `hyperframes@0.8.206`과 하위 의존성까지 고정 |
+| `video/fonts/` | 한글 글꼴 Pretendard(OFL-1.1) |
+| `video/projects/` | 영상 프로젝트 폴더. 프로젝트 하나에 영상 하나 |
+| `video/projects/sample-lesson/` | 설치 확인용 샘플(광합성, 12초) |
+| `.claude/skills/hyperframes*`, `media-use` | Claude가 읽는 HyperFrames 공식 스킬 4개 (v0.8.206 커밋 고정) |
+
+## 처음 한 번
+
+필요한 것: Node.js 22 이상, FFmpeg, Chrome(또는 Chromium).
+
+```bash
+video/hf doctor            # 처음 실행하면 package-lock.json 기준으로 CLI를 설치한다
+video/hf browser ensure    # 로컬 PC에서 Chrome이 없다고 나올 때만
+```
+
+클라우드 세션(claude.ai/code)에는 FFmpeg와 Chromium이 이미 있어서 `video/hf`가 알아서 찾아 쓴다.
+
+## Claude에게 요청하는 법
+
+예시:
+
+```text
+video/projects/ 아래에 "세포 분열" 교육 영상을 만들어줘.
+중학생 대상, 60초, 1920x1080, 한국어 내레이션과 자막, 잔잔한 배경음.
+체세포 분열 4단계를 하나의 그림이 자라나는 방식으로 보여 줘.
+```
+
+Claude는 `/hyperframes` 스킬을 읽고 아래 순서로 작업한다.
+
+1. 영상 종류에 맞는 레퍼런스를 읽는다. 설명형은 `references/types/explainer.md`, 수치·도표는 `types/data.md`.
+2. 15초가 넘는 영상은 이야기 구성안 3개를 먼저 글로 제안한다. 고르면 `SPEC.md`(장면별 시간·색·동작)를 쓴다.
+3. 장면을 만든 뒤 `video/hf check`, `video/hf snapshot`으로 검사하고 화면을 눈으로 확인한다.
+4. 미리보기를 보고 승인하면 렌더한다.
+
+## 자주 쓰는 명령
+
+새 프로젝트는 `video/projects/`에서 만든다.
+
+```bash
+cd video/projects && ../hf init my-lesson --example blank --non-interactive
+```
+
+나머지 명령은 프로젝트 폴더(`video/projects/my-lesson/`) 안에서 실행한다.
+
+```bash
+../../hf check --json                 # 규칙·레이아웃·대비·동작 검사
+../../hf snapshot --at 1,5,10         # 해당 초의 화면 PNG
+../../hf preview --background         # 브라우저 미리보기 (편집 가능)
+../../hf render --quality draft -o output/draft.mp4      # 빠른 확인용
+../../hf render --quality delivery -o output/final.mp4   # 최종본
+```
+
+스킬 문서에 나오는 `npx hyperframes <명령>`은 모두 `video/hf <명령>`과 같다. `npx hyperframes`는 고정되지 않은 최신 버전을 내려받을 수 있어서 `.claude/settings.json`에서 막아 두었다.
+
+### 새 프로젝트를 만든 뒤 할 일
+
+`init`이 만든 파일 중 아래 세 가지를 샘플(`sample-lesson`)처럼 고친다.
+
+1. `package.json`의 `npx --yes hyperframes@…` 스크립트를 `../../hf …`로 바꾼다.
+2. `hyperframes.json`의 `registry` 주소에서 `main`을 `v0.8.206`으로 바꾼다. 블록을 받을 때 검토한 버전을 쓰기 위해서다.
+3. `index.html`의 GSAP `<script>` 주소를 `assets/vendor/gsap/gsap.min.js`로 바꾸고, `video/fonts/PretendardVariable.woff2`를 `assets/fonts/`에 복사한다.
+
+## 한국어 영상에서 주의할 점
+
+### 글꼴
+
+HyperFrames에 들어 있는 글꼴에는 한글이 없다. 한글을 쓰는 장면 파일마다 아래처럼 선언한다.
+
+```css
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+}
+```
+
+### 내레이션(TTS)
+
+HyperFrames에 내장된 로컬 음성 Kokoro는 한국어를 지원하지 않는다. 한국어 내레이션에는 아래 중 하나가 필요하다.
+
+| 방법 | 필요한 것 | 클라우드 세션에서 |
+|---|---|---|
+| Gemini TTS (`provider: "gemini"`) | `GEMINI_API_KEY` | API 주소에 접속 가능. 키만 넣으면 됨 |
+| HeyGen | HeyGen 로그인 또는 `HEYGEN_API_KEY` | `api.heygen.com`이 네트워크 정책에서 막혀 있음 |
+| ElevenLabs | `ELEVENLABS_API_KEY` | `api.elevenlabs.io`가 막혀 있음 |
+| 직접 녹음 | 녹음 파일(`assets/voice/*.wav`) | 가능. 자막은 전사로 생성 |
+
+API 키는 채팅창에 붙여 넣지 말고, 클라우드 환경 설정(세션 제목 옆 환경 메뉴 → Edit)의 환경 변수나 로컬 셸의 `export`로 넣는다.
+
+### 배경음·효과음
+
+- 효과음: `media-use`에 들어 있는 효과음 21개(whoosh, pop, chime, riser 등)는 네트워크 없이 쓸 수 있다. Pixabay 라이선스라 영상 안에서는 상업적 사용도 된다.
+- 배경음: HeyGen 음악 카탈로그(로그인), Google Lyria(`GEMINI_API_KEY`), 직접 준비한 음원(`assets/music/`) 중에서 쓴다.
+
+## 하면 안 되는 것
+
+- `video/hf skills …`, `npx skills add …`: 스킬은 커밋으로 고정했다. 업데이트는 `docs/skill_policy.md` 절차를 따른다.
+- `video/hf publish`, `cloud render`: 영상이 HeyGen 서버로 올라간다. 공개해도 되는 자료일 때만, 사용자가 직접 요청한 경우에만 쓴다.
+- 렌더 결과물(`*.mp4`, `output/`)과 `.hyperframes/` 캐시는 커밋하지 않는다(`.gitignore` 처리됨).

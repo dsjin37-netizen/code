@@ -2,7 +2,7 @@
 
 ## 원칙
 
-- 스킬은 이 시스템의 업무(한국 주식 리서치 보고서 작성)에 직접 쓰이는 것만 설치한다.
+- 스킬은 이 저장소의 업무(한국 주식 리서치 보고서 작성, 교육 자료 영상화)에 직접 쓰이는 것만 설치한다.
 - GitHub 별 수는 "많이 쓰인다"는 신호일 뿐 "설치해도 안전하다"는 신호가 아니다.
 - 설치 전 반드시 훅(hooks), `allowed-tools`, 동봉 스크립트를 직접 열어 본다.
 - 브랜치(main)가 아니라 40자 커밋 SHA로 고정한다. 커밋을 올릴 때는 이전 SHA와의 diff를 다시 검토한다.
@@ -19,6 +19,19 @@
 `git-subdir` 소스로 필요한 스킬 폴더만 받아오므로 저장소 루트에 훅이 추가되더라도 함께 설치되지 않는다.
 
 anthropics/skills의 `xlsx`·`pdf`는 Proprietary 라이선스(복제·재배포 금지)라서 파일을 이 저장소에 복사하지 않고, 커밋 SHA로 참조만 한다.
+
+### 교육 영상 스킬 (HyperFrames, 2026-11-03 추가)
+
+| 스킬 | 출처 | 고정 | 용도 |
+|---|---|---|---|
+| `hyperframes` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) `skills/hyperframes` | 태그 `v0.8.206`, 커밋 `85fdc9aa888b4d26c8150fd09acae7b23fb392f5` (2026-10-26) | 렌더 계약·작업 순서·영상 종류별 레퍼런스 |
+| `hyperframes-cli` | 같은 저장소 `skills/hyperframes-cli` | 같음 | 초기화·검사·스냅샷·미리보기·렌더 명령 |
+| `hyperframes-registry` | 같은 저장소 `skills/hyperframes-registry` | 같음 | 전환·자막·차트·3D 등 블록 약 450개 |
+| `media-use` | 같은 저장소 `skills/media-use` | 같음 | 내레이션·배경음·효과음·이미지·전사·색보정 |
+
+- Apache-2.0이라 `.claude/skills/`에 파일을 복사(vendoring)했다. 클라우드 세션에서도 그대로 로드된다. 원본 정보·라이선스·체크섬은 `third_party/hyperframes/`에 있다.
+- CLI는 npm `hyperframes@0.8.206`을 `video/package-lock.json`으로 하위 의존성까지 고정하고, `video/hf` 래퍼로만 실행한다.
+- 최신 릴리스(0.9.8, 2026-11-03)가 아니라 약 1주 전 릴리스를 골랐다. 하루에도 여러 번 배포되는 저장소라서, 공개된 지 얼마 안 된 버전을 바로 들이지 않기 위해서다.
 
 ## 설치 방법
 
@@ -67,12 +80,43 @@ claude plugin disable pdf@stock-research-skills --scope local
 | ui-ux-pro-max-skill | 제외 | UI 디자인 시스템용. 이 시스템에는 UI가 없음 |
 | impeccable | 제외 | 프론트엔드 디자인 품질용. UI가 없음 |
 | awesome-claude-skills | 제외 | 스킬 1000여 개 모음집. 통째로 설치하면 검증할 수 없는 코드가 늘어남. 필요한 개별 스킬만 이 정책으로 검증해서 들일 것 |
-| hyperframes | 제외 | HTML 영상 제작용. 업무와 무관 |
+| hyperframes | 2026-11-03 채택 | 교육 자료 영상화 요청으로 다시 검토해 4개 스킬 설치 (아래 "교육 영상 스킬 검토") |
 | humanizer (blader/humanizer) | 제외 | 영어 "Signs of AI writing" 패턴 기반이라 한국어 규칙이 없음. 보고서 문장을 다시 쓰는 과정에서 수치나 면책 문구가 바뀔 위험이 있음 |
 | book-to-skill | 보류 | 특정 투자 서적을 스킬로 만들 계획이 생기면 다시 검토 |
 | prompt-master | 제외 | 역할별 프롬프트(`prompts/`, `.claude/agents/`)가 이미 정비되어 있음 |
 
 ui-ux-pro-max-skill, impeccable, hyperframes, book-to-skill, prompt-master는 용도가 맞지 않아 코드 검토 전에 제외했다.
+
+## 교육 영상 스킬 검토 (2026-11-03)
+
+| 후보 | 판단 | 사유 |
+|---|---|---|
+| HyperFrames `hyperframes`·`hyperframes-cli`·`hyperframes-registry`·`media-use` | 채택 | Apache-2.0. HTML·CSS로 장면을 짜서 프레임 단위로 렌더하므로 같은 입력이면 항상 같은 영상이 나온다. 도표·수식·과정 설명에 맞고, 한국어 글꼴을 직접 넣을 수 있다 |
+| HyperFrames `slideshow` | 보류 | 발표용 슬라이드(실시간 진행). 영상이 아니라서 이번에는 제외. 강의 발표가 필요해지면 같은 커밋에서 추가 |
+| HyperFrames `figma`, `remotion-to-hyperframes` | 제외 | Figma 연동, Remotion 코드 이식용. 지금 쓸 일이 없음 |
+| Remotion 공식 스킬 (remotion-dev/remotion) | 제외 | 기능이 HyperFrames와 겹치고, 두 프레임워크의 지침이 동시에 로드되면 서로 충돌함. Remotion은 일정 규모 이상 회사에 유료 라이선스가 필요함. 코드 검토는 하지 않음 |
+| Manim 계열 스킬 | 제외 | 관리되는 공식 Claude 스킬을 찾지 못함 |
+
+### 검증 기록 — heygen-com/hyperframes @ `v0.8.206`
+
+- 훅: Claude Code용 훅 없음. `.codex/hooks.json`은 Codex 전용이고 복사하지 않았다.
+- `allowed-tools`: 4개 스킬 모두 없음
+- MCP/LSP 서버 선언: 없음
+- 셸 스크립트: 없음. 동봉 Node·Python 스크립트의 외부 통신 대상은 HeyGen API, Google Gemini API, Openverse(효과음 검색), jsDelivr(GSAP), 지도 타일, PostHog(사용 통계)
+- 사용 통계(PostHog): `DO_NOT_TRACK=1`, `HYPERFRAMES_NO_TELEMETRY=1`로 끈다(`.claude/settings.json` env와 `video/hf`)
+- 자동 업데이트: CLI가 스킬을 GitHub 최신본으로 덮어쓰거나 최신 CLI를 받는 경로가 있다. `HYPERFRAMES_SKIP_SKILLS=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1`과 `npx hyperframes*`, `npx skills*` 실행 차단 규칙(`permissions.deny`)으로 막는다
+- npm 패키지: `hyperframes@0.8.206` (Apache-2.0). 설치 스크립트는 하위 의존성 `esbuild`의 postinstall 하나뿐이며 `--ignore-scripts`로 실행하지 않는다
+- 복사본 확인: 테스트 파일만 빼고 원본과 바이트 단위로 같음(`third_party/hyperframes/SHA256SUMS`)
+- 동작 확인(클라우드 세션): `doctor` 필수 항목 통과(Node 22, FFmpeg 6.1, Chromium headless shell). 한국어 샘플 `video/projects/sample-lesson`의 `check` 결과 ok, 1920×1080·30fps·12초 MP4 렌더 성공, 디코딩한 프레임에서 한글 글꼴 정상
+- 상시 컨텍스트 비용: 스킬 설명 4개(약 300토큰). 본문과 레퍼런스는 영상 작업 때만 읽는다
+
+### HyperFrames 업데이트
+
+1. 새 태그를 받아 4개 스킬 폴더를 `git diff v0.8.206 <새 태그> -- skills/<이름>`으로 검토한다. 훅·`allowed-tools`·새 통신 대상·새 실행 파일을 위 점검표대로 본다.
+2. `.claude/skills/<이름>/`을 새 태그 내용으로 바꾸고(테스트 파일 제외) `third_party/hyperframes/SHA256SUMS`를 다시 만든다.
+3. `video/package.json`의 `hyperframes` 버전을 같은 값으로 바꾸고 `npm install --ignore-scripts --save-exact`로 lockfile을 갱신한다.
+4. `.claude/settings.json` env의 `HYPERFRAMES_PLUGIN_VERSION`, `HYPERFRAMES_SKILL_PKG_VERSION`, 각 프로젝트 `hyperframes.json`의 registry 태그를 같은 버전으로 바꾼다.
+5. `video/projects/sample-lesson`에서 `npm run check`와 `npm run render`가 통과하는지 확인한다.
 
 ## 새 스킬 추가·커밋 갱신 전 점검표
 

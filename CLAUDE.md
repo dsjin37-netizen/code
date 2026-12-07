@@ -97,3 +97,21 @@ This system is research-only. It must not execute trades or place orders.
 - 파일에서 추출한 수치에도 문서명·페이지(시트)·기준일을 표기한다(Rule 2).
 - PDF 표 추출·OCR 결과의 핵심 수치는 원문과 대조하고, 불일치 시 `확인 필요`로 표시한다.
 - 새 스킬은 docs/skill_policy.md 점검표(훅·allowed-tools·스크립트·커밋 고정)를 통과한 것만 설치한다.
+
+## 교육 영상 제작 (HyperFrames)
+
+교육 자료를 영상으로 만드는 요청은 주식 리서치 워크플로와 별개로 처리한다. 상세 안내: `video/README.md`.
+
+| 스킬 | 용도 |
+|---|---|
+| hyperframes | 먼저 읽는다. 렌더 계약, 작업 순서, 영상 종류별 레퍼런스 |
+| hyperframes-cli | 초기화·검사·스냅샷·미리보기·렌더 |
+| hyperframes-registry | 전환·자막·차트·키네틱 타이포 등 블록. 직접 만들기 전에 먼저 찾아본다 |
+| media-use | 내레이션·배경음·효과음·이미지·전사·색보정 |
+
+- 스킬 문서의 `npx hyperframes <명령>`은 모두 `video/hf <명령>`으로 바꿔 실행한다. `npx hyperframes`, `npx skills`는 쓰지 않는다(버전 고정·텔레메트리 차단).
+- 프로젝트는 `video/projects/<이름>/`에 만들고, `sample-lesson`처럼 `package.json` 스크립트, `hyperframes.json` registry(`v0.8.206`), GSAP 로컬 경로, 한글 글꼴을 맞춘다.
+- 한글은 Pretendard(`assets/fonts/PretendardVariable.woff2`)를 `@font-face`로 선언한다. 내장 글꼴에는 한글이 없다.
+- 한국어 내레이션에 로컬 Kokoro를 쓰지 않는다(한국어 미지원). Gemini·HeyGen·ElevenLabs 키나 녹음 파일이 없으면 그렇다고 말하고 멈춘다.
+- 교육 내용(과학 원리, 수식, 연도, 수치)은 출처나 원리를 확인한 뒤에 애니메이션으로 만든다. 확인하지 못한 수치는 넣지 않거나 "예시"로 표시한다.
+- `publish`, `cloud render`는 자료를 외부 서버로 올리므로 사용자가 직접 요청할 때만 쓴다.

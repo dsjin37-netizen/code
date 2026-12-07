@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Pretendard", sans-serif;
+      color: #f2f7ef;
+    }
+    #e-formula {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 28px;
+      font-size: 84px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .e-term {
+      display: inline-block;
+    }
+    #e-out-sugar {
+      color: #ffc29a;
+    }
+    #e-out-o2 {
+      color: #c8f0c8;
+    }
+    #e-arrow {
+      position: relative;
+      color: #ffd66b;
+    }
+    #e-light {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -40px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    #e-summary {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      text-align: center;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    #e-summary em {
+      font-style: normal;
+      color: #8fd19e;
+    }
+  </style>
+  <div id="root" data-composition-id="equation" data-width="1920" data-height="1080">
+    <div id="e-formula" class="clip" data-start="0" data-duration="3.4">
+      <span id="e-in-co2" class="e-term">6CO₂</span>
+      <span id="e-plus-1" class="e-term">+</span>
+      <span id="e-in-h2o" class="e-term">6H₂O</span>
+      <span id="e-arrow" class="e-term" data-layout-allow-overflow><span id="e-light">빛</span>→</span>
+      <span id="e-out-sugar" class="e-term">C₆H₁₂O₆</span>
+      <span id="e-plus-2" class="e-term">+</span>
+      <span id="e-out-o2" class="e-term">6O₂</span>
+    </div>
+    <p id="e-summary" class="clip" data-start="1.0" data-duration="2.4">빛으로 양분을 만드는 과정, <em>광합성</em></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      ["#e-in-co2", "#e-plus-1", "#e-in-h2o", "#e-arrow", "#e-out-sugar", "#e-plus-2", "#e-out-o2"],
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.12 },
+      0.1,
+    );
+    tl.fromTo("#e-summary", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 1.0);
+    window.__timelines["equation"] = tl;
+  </script>
+</template>
