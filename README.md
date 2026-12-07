@@ -60,7 +60,8 @@ stock_research_orchestra/
 └─ docs/
    ├─ operating_policy.md
    ├─ data_source_policy.md
-   └─ no_trade_execution_policy.md
+   ├─ no_trade_execution_policy.md
+   └─ skill_policy.md
 ```
 
 ## 최종 보고서 구성
@@ -75,6 +76,17 @@ stock_research_orchestra/
 8. 시나리오
 9. 진입·손절·청산 계획
 10. 최종 권고
+
+## 스킬
+
+재무 데이터 파일 처리를 위해 Anthropic 공식 `xlsx`, `pdf` 스킬을 커밋 고정 방식으로 연결해 두었다. 로컬 Claude Code에서는 저장소 폴더를 신뢰한 뒤 아래 명령으로 설치한다.
+
+```bash
+claude plugin install xlsx@stock-research-skills --scope local
+claude plugin install pdf@stock-research-skills --scope local
+```
+
+선정 이유, 제외한 스킬, 설치 전 보안 점검표는 `docs/skill_policy.md`에 있다.
 
 ## 주의
 

@@ -86,3 +86,14 @@ This system is research-only. It must not execute trades or place orders.
 | sector-researcher | .claude/agents/sector-researcher.md | 1단계 |
 | aggressive-strategy-agent | .claude/agents/aggressive-strategy-agent.md | 2단계 |
 | risk-auditor | .claude/agents/risk-auditor.md | 3단계 |
+
+## Skills
+
+| 스킬 | 용도 | 사용 주체 |
+|---|---|---|
+| xlsx | 사용자 제공 엑셀/CSV 재무 데이터 읽기·정리, 분석 표 출력 | Main Agent |
+| pdf | 사업보고서·IR 자료 PDF 텍스트/표 추출, 보고서 PDF 출력 | Main Agent |
+
+- 파일에서 추출한 수치에도 문서명·페이지(시트)·기준일을 표기한다(Rule 2).
+- PDF 표 추출·OCR 결과의 핵심 수치는 원문과 대조하고, 불일치 시 `확인 필요`로 표시한다.
+- 새 스킬은 docs/skill_policy.md 점검표(훅·allowed-tools·스크립트·커밋 고정)를 통과한 것만 설치한다.

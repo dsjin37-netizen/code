@@ -1,0 +1,37 @@
+{
+  "extraKnownMarketplaces": {
+    "stock-research-skills": {
+      "autoUpdate": false,
+      "source": {
+        "source": "settings",
+        "name": "stock-research-skills",
+        "plugins": [
+          {
+            "name": "xlsx",
+            "description": "Anthropic 공식 xlsx 스킬 — 재무 데이터 엑셀/CSV 읽기·정리 (anthropics/skills 커밋 고정)",
+            "source": {
+              "source": "git-subdir",
+              "url": "https://github.com/anthropics/skills.git",
+              "path": "skills/xlsx",
+              "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+            }
+          },
+          {
+            "name": "pdf",
+            "description": "Anthropic 공식 pdf 스킬 — 사업보고서·IR 자료 PDF 텍스트/표 추출 (anthropics/skills 커밋 고정)",
+            "source": {
+              "source": "git-subdir",
+              "url": "https://github.com/anthropics/skills.git",
+              "path": "skills/pdf",
+              "sha": "dbd4588f9e1033efb41dad4bef2f7947c8993d44"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "enabledPlugins": {
+    "xlsx@stock-research-skills": true,
+    "pdf@stock-research-skills": true
+  }
+}
