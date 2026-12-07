@@ -108,10 +108,12 @@ This system is research-only. It must not execute trades or place orders.
 | hyperframes-cli | 초기화·검사·스냅샷·미리보기·렌더 |
 | hyperframes-registry | 전환·자막·차트·키네틱 타이포 등 블록. 직접 만들기 전에 먼저 찾아본다 |
 | media-use | 내레이션·배경음·효과음·이미지·전사·색보정 |
+| video-edit-techniques | 영상 편집 기법 36선(컷 잇기·템포·소스 보완·완성도). 녹화 편집 스크립트(쉼 덜기·룸톤·컷 리스트→장면)와 편집 검수 체크리스트. 예시: `video/projects/edit-demo` |
 
 - 스킬 문서의 `npx hyperframes <명령>`은 모두 `video/hf <명령>`으로 바꿔 실행한다. `npx hyperframes`, `npx skills`는 쓰지 않는다(버전 고정·텔레메트리 차단).
 - 프로젝트는 `video/projects/<이름>/`에 만들고, `sample-lesson`처럼 `package.json` 스크립트, `hyperframes.json` registry(`v0.8.206`), GSAP 로컬 경로, 한글 글꼴을 맞춘다.
 - 한글은 Pretendard(`assets/fonts/PretendardVariable.woff2`)를 `@font-face`로 선언한다. 내장 글꼴에는 한글이 없다.
 - 한국어 내레이션에 로컬 Kokoro를 쓰지 않는다(한국어 미지원). Gemini·HeyGen·ElevenLabs 키나 녹음 파일이 없으면 그렇다고 말하고 멈춘다.
 - 교육 내용(과학 원리, 수식, 연도, 수치)은 출처나 원리를 확인한 뒤에 애니메이션으로 만든다. 확인하지 못한 수치는 넣지 않거나 "예시"로 표시한다.
+- 녹화 영상을 편집하거나 영상이 밋밋하다·끊긴다·늘어진다는 요청이면 `video-edit-techniques`를 읽고, 렌더 전에 그 스킬의 `references/review-checklist.md`로 검수한다. 잘라 붙인 이음점마다 문장의 뜻(부정어·조건·수치)이 바뀌지 않았는지 듣고 확인한다.
 - `publish`, `cloud render`는 자료를 외부 서버로 올리므로 사용자가 직접 요청할 때만 쓴다.

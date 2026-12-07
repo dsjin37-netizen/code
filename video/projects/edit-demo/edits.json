@@ -1,0 +1,8 @@
+{
+  "overlays": [
+    { "src": "assets/generated/board.mp4", "seam": "s05", "dur": 2.0, "in": 1.0 }
+  ],
+  "segments": {
+    "s10": { "scale": 1 }
+  }
+}

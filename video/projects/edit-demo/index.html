@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      /* 펀치 인/아웃(15·16)과 팬 전환(35)은 시간이 지정된 매체가 아니라 이 래퍼에 준다 */
+      #stage,
+      #photo-slot {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 35의 흐림은 photo.html이 media-treatment blur로 준다. data-motion-blur="on"은 화면 전체 크기의 래퍼를 흐리지 않는다(실측). -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="19.6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- A롤: cutlist-to-scene.mjs가 만든 장면 (10·12·36 쉼 덜기, 02 확대 교대, 06 J컷, 01 B롤, 23·24 보정) -->
+      <div id="stage" data-layout-allow-overflow>
+        <div
+          id="aroll"
+          data-composition-id="aroll"
+          data-composition-src="compositions/aroll.html"
+          data-start="0"
+          data-duration="15.4"
+          data-track-index="1"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+
+      <!-- 03·31·32: 이음점 s08(10.7초)과 s09(12.23초)를 덮는 키워드 카드 -->
+      <div
+        id="keycard"
+        data-composition-id="keycard"
+        data-composition-src="compositions/keycard.html"
+        data-start="10.3"
+        data-duration="2.0"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- 19·36: 사진에 움직임을 주고 정리 문장으로 끝낸다 -->
+      <div id="photo-slot" data-layout-allow-overflow>
+        <div
+          id="photo"
+          data-composition-id="photo"
+          data-composition-src="compositions/photo.html"
+          data-start="15.1"
+          data-duration="4.5"
+          data-track-index="2"
+          data-width="1920"
+          data-height="1080"
+        ></div>
+      </div>
+
+      <!-- 08·29·30: 같은 녹음의 룸톤을 영상 전체에 깐다. A롤이 끝난 사진 장면에도 이어진다 -->
+      <audio
+        id="roomtone"
+        class="clip"
+        src="assets/generated/roomtone.wav"
+        data-start="0"
+        data-duration="19.6"
+        data-volume="1"
+        data-fade-in="0.2"
+        data-fade-out="0.6"
+        data-track-index="6"
+      ></audio>
+
+      <!-- 28: 전환 효과음. 정점(파일 시작 0.162초 뒤)이 팬 전환 한가운데(15.25초) 한 프레임 뒤에 오게 둔다 -->
+      <audio
+        id="sfx-whoosh"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="15.1213"
+        data-duration="0.575"
+        data-volume="0.45"
+        data-track-index="7"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // 15 펀치 인: 구간 s09(12.23~13.77초)에서 강조할 말에 맞춰 1.18배로 다가간다.
+      // 이 구간의 A롤 자체 배율은 1이므로 합쳐도 1.18배(1080p 원본 한도 1.2 이내).
+      tl.set("#stage", { scale: 1, xPercent: 0, transformOrigin: "50% 40%" }, 0);
+      tl.fromTo("#stage", { scale: 1 }, { scale: 1.18, duration: 0.35, ease: "power3.out" }, 12.6);
+      // 16 펀치 아웃: 다음 이음점(s10, 13.7666초)에서 한 번에 넓은 화면으로 돌아간다.
+      tl.set("#stage", { scale: 1 }, 13.7666);
+
+      // 35 팬과 블러로 잇기: A롤은 왼쪽으로 나가고 사진은 오른쪽에서 같은 방향으로 들어온다 (0.3초).
+      tl.set("#photo-slot", { xPercent: 100 }, 0);
+      tl.fromTo("#stage", { xPercent: 0 }, { xPercent: -100, duration: 0.3, ease: "power2.in" }, 15.1);
+      tl.fromTo("#photo-slot", { xPercent: 100 }, { xPercent: 0, duration: 0.3, ease: "power2.out" }, 15.1);
+
+      tl.set({}, {}, 19.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "source": "assets/generated/lecture.mp4",
+  "fps": 30,
+  "duration": 20,
+  "params": {
+    "noise_db": -35,
+    "min_silence_s": 0.35,
+    "pad_in_s": 0.08,
+    "pad_out_s": 0.15,
+    "min_gap_s": 0.12,
+    "tail_s": 0.4
+  },
+  "kept_s": 15.404,
+  "removed_s": 4.596,
+  "segments": [
+    {
+      "id": "s01",
+      "in": 0,
+      "out": 1.467
+    },
+    {
+      "id": "s02",
+      "in": 1.933,
+      "out": 3.433
+    },
+    {
+      "id": "s03",
+      "in": 3.933,
+      "out": 5.433
+    },
+    {
+      "id": "s04",
+      "in": 5.933,
+      "out": 7.433
+    },
+    {
+      "id": "s05",
+      "in": 7.933,
+      "out": 9.467
+    },
+    {
+      "id": "s06",
+      "in": 9.933,
+      "out": 11.467
+    },
+    {
+      "id": "s07",
+      "in": 11.933,
+      "out": 13.467
+    },
+    {
+      "id": "s08",
+      "in": 13.933,
+      "out": 15.467
+    },
+    {
+      "id": "s09",
+      "in": 15.933,
+      "out": 17.467
+    },
+    {
+      "id": "s10",
+      "in": 17.933,
+      "out": 19.7,
+      "scale": 1
+    }
+  ],
+  "overlays": [
+    {
+      "src": "assets/generated/board.mp4",
+      "seam": "s05",
+      "dur": 2,
+      "in": 1
+    }
+  ]
+}

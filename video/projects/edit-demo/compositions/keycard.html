@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Pretendard", sans-serif;
+      color: #f4f1ea;
+    }
+    /* 03: 이음점을 가리는 전체 화면 카드 */
+    #kc-panel {
+      position: absolute;
+      inset: 0;
+      background: #14181f;
+    }
+    #kc-kicker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 380px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #9aa7b8;
+    }
+    /* 32: 한 화면에 한 메시지 */
+    #kc-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 460px;
+      text-align: center;
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    /* 31: 한 줄에 강조 하나, 방법도 색 하나 */
+    #kc-kw {
+      display: inline-block;
+      color: inherit;
+    }
+  </style>
+  <div id="root" data-composition-id="keycard" data-start="0" data-duration="2.0" data-width="1920" data-height="1080">
+    <div id="kc-panel"></div>
+    <div id="kc-kicker">핵심</div>
+    <div id="kc-line">쉼은 덜고, <span id="kc-kw">말끝</span>은 남긴다</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // 카드는 이음점보다 0.4초 먼저 빠르게 덮는다
+    tl.fromTo("#kc-panel", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, 0);
+    tl.fromTo("#kc-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.08);
+    tl.fromTo("#kc-line", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+    // 강조 단어는 문장이 다 보인 뒤 한 번 켜진다
+    tl.fromTo("#kc-kw", { color: "#f4f1ea" }, { color: "#ffc94d", duration: 0.2, ease: "power1.out" }, 0.6);
+    // 끝에서 빠르게 걷어 낸다 (다음 컷은 A롤)
+    tl.to(["#kc-kicker", "#kc-line"], { opacity: 0, duration: 0.12, ease: "power1.in" }, 1.8);
+    tl.to("#kc-panel", { opacity: 0, duration: 0.12, ease: "power1.in" }, 1.86);
+    tl.set({}, {}, 2.0);
+    window.__timelines["keycard"] = tl;
+  </script>
+</template>

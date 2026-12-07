@@ -1,0 +1,3 @@
+# make-media.sh·build.sh가 만드는 합성 소스와 룸톤 (다시 만들 수 있으므로 커밋하지 않는다)
+assets/generated/
+assets/derived/

@@ -1,0 +1,100 @@
+<!--
+  cutlist-to-scene.mjs로 생성 (video-edit-techniques 스킬)
+  구간 10개, 길이 15.4초. punch=1.12, split=0.12, fade=0.012
+  다시 생성하면 이 파일을 덮어쓴다. 손으로 고친 B롤·자막은 별도 장면/오버레이에 둔다.
+-->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    #aroll-cam {
+      position: absolute;
+      inset: 0;
+    }
+    .aroll-shot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="aroll" data-width="1920" data-height="1080">
+    <!-- 카메라 래퍼: 확대·이동은 이 래퍼에만 준다(영상 요소에는 주지 않는다) -->
+    <div id="aroll-cam" data-layout-allow-overflow>
+      <video id="aroll-v1" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="0" data-duration="1.6" data-media-start="0" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v2" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="1.6" data-duration="1.5" data-media-start="2.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v3" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="3.1" data-duration="1.5" data-media-start="4.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v4" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="4.6" data-duration="1.5" data-media-start="6.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v5" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="6.1" data-duration="1.5333" data-media-start="8.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v6" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="7.6333" data-duration="1.5333" data-media-start="10.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v7" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="9.1666" data-duration="1.5334" data-media-start="12.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v8" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="10.7" data-duration="1.5333" data-media-start="14.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v9" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="12.2333" data-duration="1.5333" data-media-start="16.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+      <video id="aroll-v10" class="clip aroll-shot" src="assets/generated/lecture.mp4" muted playsinline
+        data-start="13.7666" data-duration="1.6334" data-media-start="18.0667" data-hf-media-start-basis="local" data-track-index="1"
+        data-color-grading="{&quot;adjust&quot;:{&quot;exposure&quot;:0.25,&quot;whites&quot;:0.15,&quot;shadows&quot;:0.05}}"></video>
+    </div>
+    <!-- 기법 01: B롤 덮기(A롤 소리는 계속, 그림만 덮음) -->
+    <video id="aroll-b1" class="clip aroll-shot" src="assets/generated/board.mp4" muted playsinline
+      data-start="5.3" data-duration="2" data-media-start="1" data-hf-media-start-basis="local" data-track-index="5"></video>
+    <audio id="aroll-a1" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="0" data-duration="1.4787" data-media-start="0" data-hf-media-start-basis="local" data-fade-out="0.024" data-track-index="2"></audio>
+    <audio id="aroll-a2" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="1.4547" data-duration="1.524" data-media-start="1.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="3"></audio>
+    <audio id="aroll-a3" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="2.9547" data-duration="1.524" data-media-start="3.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="2"></audio>
+    <audio id="aroll-a4" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="4.4547" data-duration="1.524" data-media-start="5.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="3"></audio>
+    <audio id="aroll-a5" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="5.9547" data-duration="1.5573" data-media-start="7.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="2"></audio>
+    <audio id="aroll-a6" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="7.488" data-duration="1.5573" data-media-start="9.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="3"></audio>
+    <audio id="aroll-a7" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="9.0213" data-duration="1.5573" data-media-start="11.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="2"></audio>
+    <audio id="aroll-a8" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="10.5547" data-duration="1.5573" data-media-start="13.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="3"></audio>
+    <audio id="aroll-a9" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="12.088" data-duration="1.5573" data-media-start="15.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-fade-out="0.024" data-track-index="2"></audio>
+    <audio id="aroll-a10" class="clip" src="assets/generated/lecture.mp4" data-volume="1"
+      data-start="13.6213" data-duration="1.7787" data-media-start="17.9213" data-hf-media-start-basis="local" data-fade-in="0.024" data-track-index="3"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 기법 02: 점프컷마다 배율을 번갈아 바꾼다.
+    tl.set("#aroll-cam", { scale: 1, transformOrigin: "50% 40%" }, 0);
+    tl.set("#aroll-cam", { scale: 1.12 }, 1.6); // s02
+    tl.set("#aroll-cam", { scale: 1 }, 3.1); // s03
+    tl.set("#aroll-cam", { scale: 1.12 }, 4.6); // s04
+    tl.set("#aroll-cam", { scale: 1 }, 6.1); // s05
+    tl.set("#aroll-cam", { scale: 1.12 }, 7.6333); // s06
+    tl.set("#aroll-cam", { scale: 1 }, 9.1666); // s07
+    tl.set("#aroll-cam", { scale: 1.12 }, 10.7); // s08
+    tl.set("#aroll-cam", { scale: 1 }, 12.2333); // s09
+    tl.set({}, {}, 15.4);
+    window.__timelines["aroll"] = tl;
+  </script>
+</template>

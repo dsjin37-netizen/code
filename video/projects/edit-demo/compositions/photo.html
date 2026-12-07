@@ -1,0 +1,89 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: "Pretendard", sans-serif;
+      color: #f4f1ea;
+    }
+    /* 19: 확대·이동은 사진이 아니라 바깥 래퍼에 준다 */
+    #ph-move {
+      position: absolute;
+      inset: 0;
+    }
+    #ph-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #ph-shade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 420px;
+      background: linear-gradient(to top, rgba(8, 10, 14, 0.88), rgba(8, 10, 14, 0));
+    }
+    #ph-kicker {
+      position: absolute;
+      left: 140px;
+      bottom: 230px;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #c9d2dd;
+    }
+    #ph-line {
+      position: absolute;
+      left: 140px;
+      bottom: 120px;
+      font-size: 84px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    #ph-note {
+      position: absolute;
+      right: 60px;
+      top: 48px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(8, 10, 14, 0.72);
+      font-size: 28px;
+      font-weight: 500;
+      color: #e6e2da;
+    }
+  </style>
+  <div data-hf-id="hf-mzvo" id="root" data-composition-id="photo" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-fsc1" id="ph-move">
+      <img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:0,&quot;contrast&quot;:0,&quot;highlights&quot;:0,&quot;shadows&quot;:0,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0.6,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-xu75" id="ph-img" src="assets/generated/photo.png" alt="" style="--hf-color-grading-blur: 0.6">
+    </div>
+    <div data-hf-id="hf-slp9" id="ph-shade"></div>
+    <div data-hf-id="hf-gdto" id="ph-kicker">정리</div>
+    <div data-hf-id="hf-klpl" id="ph-line">기법은 이유가 있을 때만</div>
+    <div data-hf-id="hf-2v6b" id="ph-note">예시 이미지(합성)</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // 35: 팬으로 들어오는 0.3초 동안 흐렸다가 선명해진다(루트의 #photo-slot 이동과 같은 시각).
+    // 루트의 이동이 power2.out이라 속도가 직선으로 줄어든다. 흐림도 같은 모양(ease: "none")으로 줄인다.
+    // CSS filter가 아니라 media-treatment의 blur를 애니메이션한다.
+    tl.fromTo("#ph-img", { "--hf-color-grading-blur": 0.6 }, { "--hf-color-grading-blur": 0, duration: 0.3, ease: "none" }, 0);
+    // 19: 4.5초 동안 1.00 → 1.08, 사진의 주인공(오른쪽 큰 원) 쪽으로 천천히 다가간다
+    tl.fromTo("#ph-move", { scale: 1.0, xPercent: 0 }, { scale: 1.08, xPercent: -1.5, transformOrigin: "66% 50%", duration: 4.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#ph-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.5);
+    tl.fromTo("#ph-line", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.6);
+    // 36: 정리 문장은 3초 이상 보이고, 마지막 움직임이 끝난 뒤 바로 끝난다
+    tl.set({}, {}, 4.5);
+    window.__timelines["photo"] = tl;
+  </script>
+</template>

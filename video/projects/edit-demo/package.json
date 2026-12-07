@@ -1,0 +1,13 @@
+{
+  "name": "edit-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "media": "./make-media.sh",
+    "build": "./build.sh",
+    "dev": "../../hf preview",
+    "check": "../../hf check",
+    "snapshot": "../../hf snapshot",
+    "render": "../../hf render --quality delivery -o output/video.mp4"
+  }
+}
