@@ -117,3 +117,4 @@ This system is research-only. It must not execute trades or place orders.
 - 교육 내용(과학 원리, 수식, 연도, 수치)은 출처나 원리를 확인한 뒤에 애니메이션으로 만든다. 확인하지 못한 수치는 넣지 않거나 "예시"로 표시한다.
 - 녹화 영상을 편집하거나 영상이 밋밋하다·끊긴다·늘어진다는 요청이면 `video-edit-techniques`를 읽고, 렌더 전에 그 스킬의 `references/review-checklist.md`로 검수한다. 잘라 붙인 이음점마다 문장의 뜻(부정어·조건·수치)이 바뀌지 않았는지 듣고 확인한다.
 - `publish`, `cloud render`는 자료를 외부 서버로 올리므로 사용자가 직접 요청할 때만 쓴다.
+- 여러 소스를 한 영상으로 마감(컷·J/L컷·역할별 음량·덕킹·LUT·FCP7 XML)할 때는 `video/videogen/`(VideoGen v2)을 쓴다. 사용법 `video/videogen/README.md`, 작업 규칙 `video/videogen/AGENTS.md`. 끝나면 `.venv/bin/pytest -q`가 전부 통과해야 한다.

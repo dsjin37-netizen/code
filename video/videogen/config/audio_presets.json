@@ -1,0 +1,66 @@
+{
+  "_comment": "역할별 오디오 프리셋. 내장 기본값과 같다. 바꾸려면 이 파일을 복사해 manifest의 audio.presets에 경로를 적는다. filters는 ffmpeg 오디오 필터 옵션 그대로(acompressor threshold는 선형값 0.000976563~1).",
+  "dialogue": {
+    "label": "대화",
+    "target_lufs": -20.0,
+    "max_gain_db": 20.0,
+    "filters": [
+      {
+        "filter": "highpass",
+        "f": 80
+      },
+      {
+        "filter": "afftdn",
+        "nr": 8,
+        "nf": -50
+      },
+      {
+        "filter": "equalizer",
+        "f": 3000,
+        "t": "q",
+        "w": 1.0,
+        "g": 2
+      },
+      {
+        "filter": "acompressor",
+        "threshold": 0.125,
+        "ratio": 3,
+        "attack": 10,
+        "release": 150,
+        "makeup": 1
+      }
+    ]
+  },
+  "music": {
+    "label": "음악",
+    "target_lufs": -26.0,
+    "max_gain_db": 12.0,
+    "filters": [
+      {
+        "filter": "highpass",
+        "f": 30
+      }
+    ]
+  },
+  "sfx": {
+    "label": "효과음",
+    "target_lufs": -22.0,
+    "max_gain_db": 12.0,
+    "filters": []
+  },
+  "ambience": {
+    "label": "환경음",
+    "target_lufs": -34.0,
+    "max_gain_db": 12.0,
+    "filters": [
+      {
+        "filter": "highpass",
+        "f": 60
+      },
+      {
+        "filter": "lowpass",
+        "f": 12000
+      }
+    ]
+  }
+}

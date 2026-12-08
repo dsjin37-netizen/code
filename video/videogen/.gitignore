@@ -1,0 +1,8 @@
+.venv/
+.videogen_cache/
+output/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+demo/
+config/luts/*.cube

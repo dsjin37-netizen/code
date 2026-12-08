@@ -14,6 +14,7 @@
 | `video/projects/edit-demo/` | 편집 기법 적용 예시(강의 녹화 편집, 합성 소스, 19.6초) |
 | `.claude/skills/hyperframes*`, `media-use` | Claude가 읽는 HyperFrames 공식 스킬 4개 (v0.8.206 커밋 고정) |
 | `.claude/skills/video-edit-techniques/` | 영상 편집 기법 36선 스킬(이 저장소에서 작성). 기법별 적용법, 녹화 편집 스크립트 4개, 검수 체크리스트 |
+| `video/videogen/` | VideoGen v2(Python). 매니페스트 JSON → 씬 캐시 렌더·역할별 오디오·글로벌 컬러 → MP4 + FCP7 XML + QA. HyperFrames 렌더를 씬·투명 오버레이로 받는다 |
 
 ## 처음 한 번
 
@@ -129,3 +130,15 @@ video/projects/ 아래에 assets/lecture.mp4 강의 녹화를 편집해줘.
 - `video/hf skills …`, `npx skills add …`: 스킬은 커밋으로 고정했다. 업데이트는 `docs/skill_policy.md` 절차를 따른다.
 - `video/hf publish`, `cloud render`: 영상이 HeyGen 서버로 올라간다. 공개해도 되는 자료일 때만, 사용자가 직접 요청한 경우에만 쓴다.
 - 렌더 결과물(`*.mp4`, `output/`)과 `.hyperframes/` 캐시는 커밋하지 않는다(`.gitignore` 처리됨).
+
+## 마감 파이프라인: VideoGen v2
+
+HyperFrames로 만든 장면, 녹화 영상, 사진, 내레이션, 배경음을 한 타임라인으로 묶어 마감할 때 쓴다. Premiere Pro의 렌더 캐시·Essential Sound·Lumetri·FCP7 XML 내보내기 구조를 ffmpeg 위에 옮긴 것이다. 설치와 사용법은 `video/videogen/README.md`, 다른 에이전트(Codex 등)에게 일을 맡길 때의 규칙과 다음 작업 목록은 `video/videogen/AGENTS.md`.
+
+```bash
+cd video/videogen
+uv venv && uv pip sync requirements.lock && uv pip install --no-deps -e .
+.venv/bin/videogen render 매니페스트.json      # MP4 + final.xml + QA
+```
+
+자막·타이틀은 `video/hf render --format mov`(투명 ProRes 4444)로 렌더해 매니페스트의 `overlays`에 넣는다.
