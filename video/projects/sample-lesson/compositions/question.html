@@ -1,0 +1,76 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Pretendard", sans-serif;
+      color: #f2f7ef;
+    }
+    #q-kicker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #8fd19e;
+    }
+    #q-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 380px;
+      text-align: center;
+      font-size: 108px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    #q-leaf-wrap {
+      position: absolute;
+      left: 50%;
+      top: 640px;
+      width: 220px;
+      height: 220px;
+      margin-left: -110px;
+    }
+    #q-leaf {
+      width: 220px;
+      height: 220px;
+    }
+  </style>
+  <div id="root" data-composition-id="question" data-width="1920" data-height="1080">
+    <p id="q-kicker" class="clip" data-start="0" data-duration="3.6" data-var-text="lesson-title">광합성</p>
+    <h1 id="q-line" class="clip" data-start="0" data-duration="3.6">식물은 무엇을 먹고 자랄까?</h1>
+    <div id="q-leaf-wrap" class="clip" data-start="0.9" data-duration="2.7">
+      <svg id="q-leaf" viewBox="0 0 200 200" aria-hidden="true">
+        <path
+          d="M100 186 C40 150 22 90 52 40 C78 20 132 16 160 34 C186 92 162 152 100 186 Z"
+          fill="#3fa65a"
+        />
+        <path d="M100 186 C104 130 118 78 152 40" stroke="#c8f0c8" stroke-width="5" fill="none" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#q-kicker", { opacity: 0.6, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+    tl.fromTo("#q-line", { opacity: 0.85, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0);
+    tl.fromTo(
+      "#q-leaf",
+      { opacity: 0, scale: 0.6, rotation: -18 },
+      { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.6)" },
+      0.9,
+    );
+    tl.to("#q-leaf", { rotation: 6, duration: 1.6, ease: "sine.inOut" }, 1.7);
+    tl.to(["#q-line", "#q-kicker", "#q-leaf"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.25);
+    window.__timelines["question"] = tl;
+  </script>
+</template>

@@ -1,0 +1,146 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Pretendard", sans-serif;
+      color: #f2f7ef;
+    }
+    #d-art {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .d-label {
+      position: absolute;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .d-label small {
+      display: block;
+      font-size: 30px;
+      font-weight: 500;
+      color: #b9cdb9;
+    }
+    #d-sun-label {
+      left: 250px;
+      top: 330px;
+      color: #ffd66b;
+    }
+    #d-co2-label {
+      left: 170px;
+      top: 600px;
+    }
+    #d-water-label {
+      left: 1010px;
+      top: 880px;
+      color: #8cc8ff;
+    }
+    #d-o2-label {
+      left: 1450px;
+      top: 210px;
+      color: #c8f0c8;
+    }
+    #d-sugar-label {
+      left: 1450px;
+      top: 700px;
+      color: #ffc29a;
+    }
+  </style>
+  <div id="root" data-composition-id="diagram" data-width="1920" data-height="1080">
+    <svg id="d-art" class="clip" data-start="0" data-duration="5" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <marker id="d-head-sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#ffd66b" />
+        </marker>
+        <marker id="d-head-co2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#f2f7ef" />
+        </marker>
+        <marker id="d-head-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#8cc8ff" />
+        </marker>
+        <marker id="d-head-o2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#c8f0c8" />
+        </marker>
+        <marker id="d-head-sugar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#ffc29a" />
+        </marker>
+        <radialGradient id="d-glow-fill">
+          <stop offset="0%" stop-color="#7dff9a" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#7dff9a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <circle id="d-glow" cx="960" cy="560" r="320" fill="url(#d-glow-fill)" />
+      <g id="d-leaf">
+        <path
+          d="M960 800 C800 720 740 560 820 420 C880 350 1040 340 1110 400 C1180 560 1120 720 960 800 Z"
+          fill="#3fa65a"
+        />
+        <path d="M960 800 C972 660 1010 520 1092 410" stroke="#c8f0c8" stroke-width="8" fill="none" />
+      </g>
+
+      <g id="d-sun">
+        <circle cx="420" cy="220" r="70" fill="#ffd66b" />
+      </g>
+      <path id="d-sun-ray" d="M478 258 L818 438" stroke="#ffd66b" stroke-width="10" fill="none" marker-end="url(#d-head-sun)" />
+      <path id="d-co2-arrow" d="M260 560 L788 560" stroke="#f2f7ef" stroke-width="10" fill="none" marker-end="url(#d-head-co2)" />
+      <path id="d-water-arrow" d="M960 1000 L960 806" stroke="#8cc8ff" stroke-width="10" fill="none" marker-end="url(#d-head-water)" />
+      <path id="d-o2-arrow" d="M1104 430 L1436 286" stroke="#c8f0c8" stroke-width="10" fill="none" marker-end="url(#d-head-o2)" />
+      <path id="d-sugar-arrow" d="M1126 690 L1436 748" stroke="#ffc29a" stroke-width="10" fill="none" marker-end="url(#d-head-sugar)" />
+    </svg>
+
+    <p id="d-sun-label" class="d-label clip" data-start="0.5" data-duration="4.5">햇빛<small>빛 에너지</small></p>
+    <p id="d-co2-label" class="d-label clip" data-start="1.3" data-duration="3.7">이산화탄소 CO₂<small>공기에서</small></p>
+    <p id="d-water-label" class="d-label clip" data-start="2.1" data-duration="2.9">물 H₂O<small>뿌리에서</small></p>
+    <p id="d-o2-label" class="d-label clip" data-start="3.0" data-duration="2">산소 O₂<small>공기로 내보냄</small></p>
+    <p id="d-sugar-label" class="d-label clip" data-start="3.3" data-duration="1.7">포도당<small>식물의 양분</small></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 화살표는 시작점을 기준으로 자라나게 해서 화살촉이 항상 선 끝에 붙어 있게 한다.
+    const draw = (sel, at, dur = 0.6) => {
+      const el = document.querySelector(sel);
+      const start = el.getPointAtLength(0);
+      tl.fromTo(
+        sel,
+        { opacity: 1, scale: 0.001, svgOrigin: `${start.x} ${start.y}` },
+        { scale: 1, svgOrigin: `${start.x} ${start.y}`, duration: dur, ease: "power2.out" },
+        at,
+      );
+    };
+    const rise = (sel, at) =>
+      tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, at);
+
+    tl.fromTo("#d-leaf", { opacity: 0, scale: 0.85, transformOrigin: "960px 600px" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+    tl.set(["#d-glow", "#d-sun-ray", "#d-co2-arrow", "#d-water-arrow", "#d-o2-arrow", "#d-sugar-arrow"], { opacity: 0 }, 0);
+
+    tl.fromTo("#d-sun", { opacity: 0, scale: 0.5, transformOrigin: "420px 220px" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    draw("#d-sun-ray", 0.5);
+    rise("#d-sun-label", 0.5);
+
+    draw("#d-co2-arrow", 1.3);
+    rise("#d-co2-label", 1.3);
+
+    draw("#d-water-arrow", 2.1);
+    rise("#d-water-label", 2.1);
+
+    tl.to("#d-glow", { opacity: 1, duration: 0.5, ease: "power2.out" }, 2.8);
+    draw("#d-o2-arrow", 3.0, 0.5);
+    rise("#d-o2-label", 3.0);
+    draw("#d-sugar-arrow", 3.3, 0.5);
+    rise("#d-sugar-label", 3.3);
+
+    tl.to("#d-art, .d-label", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.65);
+    window.__timelines["diagram"] = tl;
+  </script>
+</template>

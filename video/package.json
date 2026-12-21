@@ -1,0 +1,8 @@
+{
+  "name": "video-tools",
+  "private": true,
+  "description": "HyperFrames CLI pinned for educational video production",
+  "dependencies": {
+    "hyperframes": "0.8.206"
+  }
+}

@@ -1,0 +1,27 @@
+[project]
+name = "videogen"
+version = "2.0.0"
+description = "코드 기반 영상 마감 파이프라인: 씬 해시 캐시, 역할별 오디오 마스터링, 글로벌 컬러 패스, FCP7 XML 내보내기, 자동 QA"
+requires-python = ">=3.11"
+# 버전을 정확히 고정한다. 하위 의존성까지는 requirements.lock 참고.
+dependencies = [
+  "pydantic==2.14.4",
+  "typer==0.29.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+videogen = "videogen.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
