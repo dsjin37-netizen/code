@@ -19,18 +19,20 @@
 
 ## 원본과 다른 점
 
-- 테스트 파일(`*.test.mjs`, `*.test.js`, `*.test.ts`, `*_test.py`)만 뺐다. 나머지 파일은 원본과 바이트 단위로 같다.
+- 테스트 파일(`*.test.mjs`, `*.test.js`, `*.test.ts`, `*_test.py`)와 효과음 `media-use/audio/assets/sfx/*.mp3`(19개)를 뺐다. 나머지 파일은 원본과 바이트 단위로 같다.
 - 스킬 본문은 고치지 않았다. 대신 `npx hyperframes` 대신 `video/hf` 래퍼를 쓰도록 `CLAUDE.md`와 `.claude/settings.json` 권한 규칙으로 안내한다.
 
 ## 무결성 확인
+
+효과음까지 확인하려면 먼저 `video/hf --version`을 한 번 실행한다(빠진 mp3를 채운다).
 
 ```bash
 cd .claude/skills && sha256sum -c --quiet ../../third_party/hyperframes/SHA256SUMS && echo OK
 ```
 
-## 함께 들어 있는 효과음
+## 효과음
 
-`media-use/audio/assets/sfx/*.mp3`는 Pixabay Content License 음원이다(`CREDITS.md` 참고). 영상 안에 넣어 쓰는 것은 상업적 용도까지 허용되지만, 음원 파일만 따로 떼어 배포하지는 않는다.
+`media-use/audio/assets/sfx/*.mp3`는 Pixabay Content License 음원이다(`CREDITS.md` 참고). 영상 안에 넣어 쓰는 것은 상업적 용도까지 허용되지만, 음원 파일만 따로 배포하는 것은 금지되어 있다. 그래서 공개 저장소에는 넣지 않고(`.gitignore`), `video/hf`가 `video/package-lock.json`으로 고정한 npm 패키지에서 같은 파일을 복사한다. 해시는 `SHA256SUMS`에 있다.
 
 ## 업데이트 절차
 

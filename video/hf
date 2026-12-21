@@ -41,6 +41,18 @@ if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
   done
 fi
 
+# 효과음: Pixabay 라이선스는 음원 파일만 따로 배포하는 것을 금지하므로 저장소에 커밋하지 않는다.
+# 고정 버전 npm 패키지에 들어 있는 같은 파일을 media-use 스킬 폴더에 채운다.
+SFX_SRC="$HF_DIR/node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx"
+SFX_DST="$HF_DIR/../.claude/skills/media-use/audio/assets/sfx"
+if [ -d "$SFX_SRC" ] && [ -d "$SFX_DST" ]; then
+  for sfx in "$SFX_SRC"/*.mp3; do
+    if [ -f "$sfx" ] && [ ! -f "$SFX_DST/${sfx##*/}" ]; then
+      cp "$sfx" "$SFX_DST/"
+    fi
+  done
+fi
+
 # GSAP 오프라인 사본: 프로젝트(hyperframes.json이 있는 폴더)에서 실행하면 CLI에 동봉된 GSAP을
 # assets/vendor/gsap/에 복사한다. CDN(cdn.jsdelivr.net)이 막힌 환경에서도 미리보기·검사·렌더가 된다.
 if [ -f hyperframes.json ] && [ ! -f assets/vendor/gsap/gsap.min.js ]; then

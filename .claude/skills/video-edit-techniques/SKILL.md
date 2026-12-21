@@ -94,5 +94,5 @@ node $T/cutlist-to-scene.mjs cutlist.json --out compositions/aroll.html --roomto
 - 색·그레인·블러는 CSS `filter`가 아니라 `video/hf media-treatment`로 한다(`/hyperframes` 계약 11번).
 - 교육 내용은 편집으로 왜곡하지 않는다. 말을 잘라 붙일 때 문장의 뜻(부정어 "안/못", 조건 "~면", 수치·단위)이 바뀌지 않았는지 이음점마다 듣고 확인한다.
 - 사람 얼굴이 나오는 녹화·리액션 컷(05)은 본인 동의가 있는 소스만 쓴다. 학생이 나오면 특히 확인한다.
-- 다른 사람의 영상·음악·사진을 B롤로 쓸 때는 라이선스를 확인한다. `media-use`의 내장 효과음 21개는 Pixabay 라이선스다.
+- 다른 사람의 영상·음악·사진을 B롤로 쓸 때는 라이선스를 확인한다. `media-use`의 내장 효과음 19개는 Pixabay 라이선스라 영상에 넣는 것은 되지만 음원 파일을 커밋·배포하지 않는다.
 - 렌더 결과물과 `.hyperframes/`는 커밋하지 않는다.

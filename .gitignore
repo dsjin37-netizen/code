@@ -1,2 +1,4 @@
 # 개인별 Claude Code 설정 (플러그인 local 설치 기록 등)
 .claude/settings.local.json
+# Pixabay 효과음: 음원 파일만 따로 배포할 수 없다. video/hf가 npm 패키지에서 채운다
+.claude/skills/media-use/audio/assets/sfx/*.mp3

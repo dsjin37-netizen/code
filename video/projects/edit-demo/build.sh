@@ -8,6 +8,11 @@ G=assets/generated
 
 [ -f "$G/lecture.mp4" ] || ./make-media.sh
 
+# 28 전환 효과음: 라이선스 때문에 커밋하지 않는다. video/hf가 npm 패키지에서 채운 파일을 복사한다.
+../../hf --version >/dev/null
+mkdir -p assets/sfx
+cp ../../../.claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3 assets/sfx/
+
 # 10 쉼 덜기 · 12 말끝 자르기 · 36 마지막 1초 덜기
 node "$T/silence-cuts.mjs" "$G/lecture.mp4" --src "$G/lecture.mp4" --out cutlist.json
 # 사람이 정한 편집(01 B롤 덮기, 구간별 배율)을 합친다. 컷 리스트를 다시 만들어도 edits.json은 남는다.

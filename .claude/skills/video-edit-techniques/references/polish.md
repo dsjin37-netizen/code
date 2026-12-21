@@ -24,7 +24,7 @@
 <audio id="sfx-whoosh-3" class="clip" src="assets/sfx/whoosh-short.mp3"
   data-start="11.871" data-duration="0.575" data-volume="0.4" data-track-index="6"></audio>
 ```
-- 효과음 파일은 `media-use`의 내장 효과음(`.claude/skills/media-use/audio/assets/sfx/`, Pixabay 라이선스)에서 먼저 찾아 프로젝트 `assets/sfx/`로 복사한다. 전환용은 `whoosh-short`, `whoosh`, `whoosh-cinematic`, 강조용은 `pop`, `ping`, `sparkle`, 화면 녹화용은 `click`, `click-soft`, `key-press`, `typing`이 있다.
+- 효과음 파일은 `media-use`의 내장 효과음(`.claude/skills/media-use/audio/assets/sfx/`, Pixabay 라이선스, `video/hf`를 한 번 실행하면 채워진다)에서 먼저 찾아 프로젝트 `assets/sfx/`로 복사한다. 전환용은 `whoosh-short`, `whoosh`, `whoosh-cinematic`, 강조용은 `pop`, `ping`, `sparkle`, 화면 녹화용은 `click`, `click-soft`, `key-press`, `typing`이 있다.
 
 ---
 

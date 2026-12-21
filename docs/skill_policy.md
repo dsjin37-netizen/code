@@ -116,7 +116,7 @@ ui-ux-pro-max-skill, impeccable, hyperframes, book-to-skill, prompt-master는 �
 - 사용 통계(PostHog): `DO_NOT_TRACK=1`, `HYPERFRAMES_NO_TELEMETRY=1`로 끈다(`.claude/settings.json` env와 `video/hf`)
 - 자동 업데이트: CLI가 스킬을 GitHub 최신본으로 덮어쓰거나 최신 CLI를 받는 경로가 있다. `HYPERFRAMES_SKIP_SKILLS=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1`과 `npx hyperframes*`, `npx skills*` 실행 차단 규칙(`permissions.deny`)으로 막는다
 - npm 패키지: `hyperframes@0.8.206` (Apache-2.0). 설치 스크립트는 하위 의존성 `esbuild`의 postinstall 하나뿐이며 `--ignore-scripts`로 실행하지 않는다
-- 복사본 확인: 테스트 파일만 빼고 원본과 바이트 단위로 같음(`third_party/hyperframes/SHA256SUMS`)
+- 복사본 확인: 테스트 파일과 효과음 mp3(재배포 제한, `video/hf`가 npm 패키지에서 채움)만 빼고 원본과 바이트 단위로 같음(`third_party/hyperframes/SHA256SUMS`)
 - 동작 확인(클라우드 세션): `doctor` 필수 항목 통과(Node 22, FFmpeg 6.1, Chromium headless shell). 한국어 샘플 `video/projects/sample-lesson`의 `check` 결과 ok, 1920×1080·30fps·12초 MP4 렌더 성공, 디코딩한 프레임에서 한글 글꼴 정상
 - 상시 컨텍스트 비용: 스킬 설명 4개(약 300토큰). 본문과 레퍼런스는 영상 작업 때만 읽는다
 

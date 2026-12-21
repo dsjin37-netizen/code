@@ -101,7 +101,7 @@ API 키는 채팅창에 붙여 넣지 말고, 클라우드 환경 설정(세션 
 
 ### 배경음·효과음
 
-- 효과음: `media-use`에 들어 있는 효과음 21개(whoosh, pop, chime, riser 등)는 네트워크 없이 쓸 수 있다. Pixabay 라이선스라 영상 안에서는 상업적 사용도 된다.
+- 효과음: `media-use`의 효과음 19개(whoosh, pop, chime, riser 등)는 `video/hf`를 처음 실행할 때 npm 패키지에서 채워지고, 그 뒤로는 네트워크 없이 쓸 수 있다. Pixabay 라이선스라 영상 안에서는 상업적 사용도 되지만, 음원 파일을 이 공개 저장소에 커밋하지 않는다.
 - 배경음: HeyGen 음악 카탈로그(로그인), Google Lyria(`GEMINI_API_KEY`), 직접 준비한 음원(`assets/music/`) 중에서 쓴다.
 
 ## 녹화 영상 편집 (영상 편집 기법 36선)
