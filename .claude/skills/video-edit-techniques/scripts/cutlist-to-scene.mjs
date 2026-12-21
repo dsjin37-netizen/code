@@ -39,8 +39,9 @@
  * 출력된 장면을 index.html에 올리는 태그와 이음점 시각(검수용)을 표준 오류로 알려 준다.
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
 function parseArgs(argv) {
   const o = {
@@ -316,4 +317,5 @@ function main() {
   if (seams.length) console.error(`그림 이음점(검수용 snapshot --at): ${seams.map((s) => s.picture).join(",")}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// 경로에 공백·한글이 있거나 심볼릭 링크로 실행해도 맞도록 실제 경로의 URL로 비교한다.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main();

@@ -15,8 +15,9 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const SR = 16000; // 분석용 샘플레이트
 const HOP = 0.05; // 50ms 단위로 에너지 측정
@@ -118,4 +119,5 @@ function main() {
   if (db(best.peak) > -30) console.error("주의: 가장 조용한 구간도 -30 dBFS보다 큽니다. 말소리가 섞였을 수 있으니 들어 보세요. 쉼이 짧은 녹음이면 --window를 쉼보다 짧게(예: 0.5) 주고, 정적 구간을 알면 --search-start/--search-end로 범위를 좁히세요.");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// 경로에 공백·한글이 있거나 심볼릭 링크로 실행해도 맞도록 실제 경로의 URL로 비교한다.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main();

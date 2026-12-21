@@ -20,7 +20,8 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 function parseArgs(argv) {
   const opts = {
@@ -189,4 +190,5 @@ function main() {
   if (!segments.length) console.error("말소리를 찾지 못했습니다. --noise 값을 낮춰(예: -45) 다시 시도하세요.");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// 경로에 공백·한글이 있거나 심볼릭 링크로 실행해도 맞도록 실제 경로의 URL로 비교한다.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main();

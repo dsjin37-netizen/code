@@ -172,6 +172,7 @@ def measure_rms(path: Path, *, start: float | None = None, duration: float | Non
 class PreparedClip:
     clip: AudioClipItem
     stem: Path
+    key: str
     timeline_start: float
     duration: float
     samples: int
@@ -196,6 +197,64 @@ def _match_gain(measured: float | None, rms: float | None, target: float, max_ga
     return max(MIN_GAIN_DB, min(max_gain, target - level))
 
 
+def clip_payload(
+    manifest: TimelineManifest, presets: dict, fingerprints: FingerprintStore, clip: AudioClipItem,
+) -> tuple[dict, float, list[str]]:
+    """클립 준비 결과(스템·음량 맞춤 이득)를 정하는 입력값, 타임라인 시작 시각, 경고. gain_db는 준비 뒤에 더하므로 넣지 않는다."""
+    sr = manifest.project.sample_rate
+    total = manifest.total_duration
+    src = manifest.resolve(clip.source)
+    info = ff.probe(src)
+    if not info.has_audio:
+        raise ff.FFmpegError(f"오디오 클립 {clip.id}: {src.name}에 소리 트랙이 없습니다")
+    start = manifest.clip_start(clip)
+    warnings: list[str] = []
+    available = max(0.0, info.duration_s - clip.source_in)
+    dur = clip.duration if clip.duration is not None else available
+    if clip.duration is not None and clip.duration > available + 1e-3:
+        warnings.append(f"{clip.id}: 원본이 {available:.3f}s뿐이라 뒤 {clip.duration - available:.3f}s는 무음으로 채웁니다")
+    if start + dur > total + 1e-9:
+        if clip.duration is not None:  # 길이를 비웠으면 타임라인 끝에서 자르는 것이 정상 동작
+            warnings.append(f"{clip.id}: 타임라인 끝을 넘는 {start + dur - total:.3f}s를 잘랐습니다")
+        dur = total - start
+    samples = round(dur * sr)
+    if samples <= 0:
+        raise ValueError(f"오디오 클립 {clip.id}: 길이가 0입니다")
+    preset = presets[clip.role]
+    payload = {
+        "recipe": AUDIO_RECIPE,
+        "ffmpeg": ffmpeg_version(),
+        "source": fingerprints.fingerprint(src),
+        "source_in": round(clip.source_in, 6),
+        "samples": samples,
+        "sample_rate": sr,
+        "filters": preset.get("filters", []),
+        "target_lufs": preset["target_lufs"] if clip.loudness_match else None,
+        "max_gain_db": preset.get("max_gain_db", 12.0) if clip.loudness_match else None,
+    }
+    return payload, start, warnings
+
+
+def reusable_match_gains(
+    manifest: TimelineManifest, presets: dict, fingerprints: FingerprintStore, report_clips: list[dict],
+) -> tuple[dict[str, float], list[str]]:
+    """렌더 보고서의 음량 맞춤 이득 중 지금 매니페스트에도 맞는 것만 고른다. (클립별 이득, 다시 재야 하는 클립 id)"""
+    recorded = {c["id"]: c for c in report_clips}
+    gains: dict[str, float] = {}
+    stale: list[str] = []
+    for clip in manifest.effective_audio_clips():
+        rec = recorded.get(clip.id)
+        try:
+            same = bool(rec) and rec.get("key") == hash_payload(clip_payload(manifest, presets, fingerprints, clip)[0])
+        except (FileNotFoundError, ff.FFmpegError):  # 원본이 없으면 같은 소리인지 확인할 수 없다
+            same = False
+        if same:
+            gains[clip.id] = float(rec["match_gain_db"])
+        elif clip.loudness_match:
+            stale.append(clip.id)
+    return gains, stale
+
+
 def prepare_clips(
     manifest: TimelineManifest,
     presets: dict,
@@ -207,38 +266,12 @@ def prepare_clips(
     log=print,
 ) -> list[PreparedClip]:
     sr = manifest.project.sample_rate
-    total = manifest.total_duration
     out: list[PreparedClip] = []
     for clip in manifest.effective_audio_clips():
+        payload, start, warnings = clip_payload(manifest, presets, fingerprints, clip)
         src = manifest.resolve(clip.source)
-        info = ff.probe(src)
-        if not info.has_audio:
-            raise ff.FFmpegError(f"오디오 클립 {clip.id}: {src.name}에 소리 트랙이 없습니다")
-        start = manifest.clip_start(clip)
-        warnings: list[str] = []
-        available = max(0.0, info.duration_s - clip.source_in)
-        dur = clip.duration if clip.duration is not None else available
-        if clip.duration is not None and clip.duration > available + 1e-3:
-            warnings.append(f"{clip.id}: 원본이 {available:.3f}s뿐이라 뒤 {clip.duration - available:.3f}s는 무음으로 채웁니다")
-        if start + dur > total + 1e-9:
-            if clip.duration is not None:  # 길이를 비웠으면 타임라인 끝에서 자르는 것이 정상 동작
-                warnings.append(f"{clip.id}: 타임라인 끝을 넘는 {start + dur - total:.3f}s를 잘랐습니다")
-            dur = total - start
-        samples = round(dur * sr)
-        if samples <= 0:
-            raise ValueError(f"오디오 클립 {clip.id}: 길이가 0입니다")
+        samples = payload["samples"]
         preset = presets[clip.role]
-        payload = {
-            "recipe": AUDIO_RECIPE,
-            "ffmpeg": ffmpeg_version(),
-            "source": fingerprints.fingerprint(src),
-            "source_in": round(clip.source_in, 6),
-            "samples": samples,
-            "sample_rate": sr,
-            "filters": preset.get("filters", []),
-            "target_lufs": preset["target_lufs"] if clip.loudness_match else None,
-            "max_gain_db": preset.get("max_gain_db", 12.0) if clip.loudness_match else None,
-        }
         key = hash_payload(payload)
         t0 = time.monotonic()
         hit = cache.lookup(key) if use_cache else None
@@ -275,6 +308,7 @@ def prepare_clips(
         prepared = PreparedClip(
             clip=clip,
             stem=stem,
+            key=key,
             timeline_start=start,
             duration=samples / sr,
             samples=samples,
@@ -455,6 +489,7 @@ def summarize_clips(clips: list[PreparedClip]) -> list[dict]:
     return [
         {
             "id": pc.clip.id,
+            "key": pc.key,
             "role": pc.clip.role,
             "start": round(pc.timeline_start, 4),
             "duration": round(pc.duration, 4),

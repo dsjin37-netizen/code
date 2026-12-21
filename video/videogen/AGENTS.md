@@ -7,7 +7,7 @@
 ```bash
 cd video/videogen
 uv venv && uv pip sync requirements.lock && uv pip install --no-deps -e .
-.venv/bin/pytest -q                       # 반드시 전부 통과한 상태로 끝낸다(현재 36개, 약 50초)
+.venv/bin/pytest -q                       # 반드시 전부 통과한 상태로 끝낸다(현재 38개, 약 50초)
 .venv/bin/python tests/generate_fixtures.py demo && .venv/bin/videogen render demo/manifest.json
 ```
 

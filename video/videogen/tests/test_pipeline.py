@@ -136,6 +136,50 @@ def test_export_xml_cli_and_structure(project, first_render):
     assert links, "씬 원본 소리(s01__src)는 영상과 링크돼야 한다"
 
 
+def _xml_levels(path: Path) -> dict[str, float]:
+    root = ET.fromstring(path.read_text(encoding="utf-8"))
+    return {
+        ci.findtext("name"): float(p.findtext("value"))
+        for ci in root.find("sequence").iter("clipitem")
+        for p in ci.iter("parameter") if p.findtext("parameterid") == "level"
+    }
+
+
+def test_export_xml_uses_current_gain_not_report_gain(project, first_render, tmp_path):
+    """렌더 뒤 gain_db를 바꾸고 XML만 다시 만들면: 음량 맞춤 이득은 재사용, gain_db는 지금 값."""
+    before = tmp_path / "before.xml"
+    assert runner.invoke(app, ["export-xml", str(project), "-o", str(before)]).exit_code == 0
+    v = write_variant(project, "gain_change", lambda d: next(
+        c for c in d["audio_clips"] if c["id"] == "nar2").update(gain_db=-6.0))
+    # 변형 매니페스트가 원본의 렌더 보고서를 보게 한다(같은 매니페스트를 고친 상황)
+    old_gain = next(c for c in load_manifest(project).audio_clips if c.id == "nar2").gain_db
+    d = json.loads(v.read_text(encoding="utf-8"))
+    d["project"]["output"] = json.loads(project.read_text(encoding="utf-8"))["project"]["output"]
+    v.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    after = tmp_path / "after.xml"
+    r = runner.invoke(app, ["export-xml", str(v), "-o", str(after)])
+    assert r.exit_code == 0, r.output
+    a, b = _xml_levels(before), _xml_levels(after)
+    assert b["nar2"] / a["nar2"] == pytest.approx(10 ** ((-6.0 - old_gain) / 20), rel=1e-3)
+    assert {k: x for k, x in a.items() if k != "nar2"} == {k: x for k, x in b.items() if k != "nar2"}
+
+
+def test_export_xml_ignores_match_gain_of_changed_source(project, first_render, tmp_path):
+    """같은 id로 다른 원본을 쓰면 예전 원본의 음량 맞춤 이득을 쓰지 않고 알려 준다."""
+    d = json.loads(project.read_text(encoding="utf-8"))
+    clips = {c["id"]: c for c in d["audio_clips"]}
+    clips["nar2"].update(source=clips["whoosh"]["source"], gain_db=-3.0)
+    clips["nar2"].pop("duration", None)
+    clips["nar2"].pop("source_in", None)
+    v = project.parent / "source_change.json"
+    v.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    out = tmp_path / "changed.xml"
+    r = runner.invoke(app, ["export-xml", str(v), "-o", str(out)])
+    assert r.exit_code == 0, r.output
+    assert _xml_levels(out)["nar2"] == pytest.approx(10 ** (-3.0 / 20), rel=1e-3)
+    assert "nar2" in r.output and "다시 렌더" in r.output
+
+
 # --------------------------------------------------------------------- 빈 역할·오버레이·검은 화면
 
 

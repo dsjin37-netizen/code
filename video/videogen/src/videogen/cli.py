@@ -15,7 +15,8 @@ from pydantic import ValidationError
 
 from . import __version__
 from . import ffmpeg as ff
-from .cache.scene_cache import cache_summary, clear_cache
+from .audio.essential_sound import load_presets, reusable_match_gains
+from .cache.scene_cache import FingerprintStore, cache_summary, clear_cache
 from .export.fcp7_xml import export_fcp7_xml
 from .pipeline import RenderOptions, output_paths, render as run_render, run_qa
 from .schema.manifest import TimelineManifest, load_manifest
@@ -93,8 +94,15 @@ def export_xml(
     gains: dict[str, float] | None = None
     if paths["report"].exists():
         rep = json.loads(paths["report"].read_text(encoding="utf-8"))
-        gains = {c["id"]: c["match_gain_db"] + c["user_gain_db"] for c in rep.get("audio", {}).get("clips", [])}
-        _out(f"렌더 보고서의 클립 음량을 씁니다: {paths['report'].name}")
+        presets = _guard(lambda: load_presets(m.resolve(m.audio.presets) if m.audio.presets else None))
+        store = FingerprintStore(m.cache_root / "fingerprints.json")
+        match, stale = _guard(
+            lambda: reusable_match_gains(m, presets, store, rep.get("audio", {}).get("clips", [])))
+        store.save()
+        gains = {c.id: match.get(c.id, 0.0) + c.gain_db for c in m.effective_audio_clips()}
+        _out(f"렌더 보고서의 음량 맞춤 이득에 지금 gain_db를 더해 씁니다: {paths['report'].name}")
+        if stale:
+            _out(f"  경고: 렌더 뒤에 바뀐 클립은 gain_db만 넣었습니다. 음량을 맞추려면 다시 렌더하세요: {', '.join(stale)}")
     else:
         _out("렌더 보고서가 없어 gain_db만 Audio Levels에 넣습니다(음량 맞춤 이득은 render 뒤에 들어감)")
     warnings = _guard(lambda: export_fcp7_xml(m, xml_path, gains))

@@ -72,7 +72,7 @@ ffmpeg가 PATH에 없으면 `VIDEOGEN_FFMPEG`, `VIDEOGEN_FFPROBE` 환경 변수�
 | 명령 | 하는 일 |
 |---|---|
 | `videogen render M.json` | MP4 렌더 → FCP7 XML → QA. 옵션: `--encoder auto\|nvenc\|x264`, `--quality 17`, `--preset`, `--no-cache`, `--no-xml`, `--no-qa`, `-o 출력.mp4` |
-| `videogen export-xml M.json` | 렌더 없이 XML만. 앞서 렌더한 보고서가 있으면 그때 구한 클립 음량을 쓴다 |
+| `videogen export-xml M.json` | 렌더 없이 XML만. 앞서 렌더한 보고서가 있으면 그때 구한 음량 맞춤 이득에 지금 `gain_db`를 더한다. 렌더 뒤에 원본·구간·프리셋이 바뀐 클립은 `gain_db`만 넣고 다시 렌더하라고 알려 준다 |
 | `videogen verify M.json` | 이미 렌더한 MP4(와 XML)를 다시 검사. `--json`으로 기계용 출력 |
 | `videogen cache-stats M.json` | 캐시 항목·용량, 마지막 렌더의 씬별 HIT/MISS. `--clear`로 비움 |
 | `videogen validate M.json` | 매니페스트 규칙과 파일 존재만 확인(렌더 안 함) |
@@ -216,7 +216,7 @@ XML에 들어가지 않는 것: 컬러(LUT·보정·그레인), 덕킹·리미�
 ## 테스트
 
 ```bash
-.venv/bin/pytest -q       # 36개, 이 컨테이너에서 약 50초
+.venv/bin/pytest -q       # 38개, 이 컨테이너에서 약 50초
 ```
 
 캐시(첫 렌더 전부 MISS → 다시 전부 HIT → 보정 하나 바꾸면 정확히 1개 MISS → 순서 바꿔도 전부 HIT), 덕킹(6dB 이상), J컷 시작 위치(±0.05초), 마스터 음량(±0.5 LU)과 트루 피크, LUT 강도 0·0.25·0.5·1의 선형 혼합, 그레인 휘도 전용·재현성, 그레이드 뒤 오버레이, 투명 WebM, 빈 역할, 검은 화면 허용 목록, 경로 이스케이프(한글·공백·`'`·`[`·`,`·`;`·`:`), pathurl, 렌더 결정성(씬 파일 바이트·프레임 해시·마스터 WAV가 같음), NVENC 폴백.
@@ -259,6 +259,6 @@ video/videogen/
 │   ├── color/lumetri_pass.py             씬 보정, LUT 강도, 비네트, 그레인, 오버레이
 │   ├── export/fcp7_xml.py                xmeml v4, pathurl
 │   └── validators/qa_video.py, qa_audio.py, qa_xml.py
-├── tests/                                generate_fixtures.py + pytest 36개
+├── tests/                                generate_fixtures.py + pytest 38개
 └── AGENTS.md                             Codex 등 다른 에이전트용 작업 규칙·다음 작업
 ```

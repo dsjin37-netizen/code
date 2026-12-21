@@ -34,6 +34,16 @@ cd .claude/skills && sha256sum -c --quiet ../../third_party/hyperframes/SHA256SU
 
 `media-use/audio/assets/sfx/*.mp3`는 Pixabay Content License 음원이다(`CREDITS.md` 참고). 영상 안에 넣어 쓰는 것은 상업적 용도까지 허용되지만, 음원 파일만 따로 배포하는 것은 금지되어 있다. 그래서 공개 저장소에는 넣지 않고(`.gitignore`), `video/hf`가 `video/package-lock.json`으로 고정한 npm 패키지에서 같은 파일을 복사한다. 해시는 `SHA256SUMS`에 있다.
 
+## 알려진 문제 (원본 v0.8.206)
+
+자동 리뷰가 찾았고 코드에서 확인했다. 원본과 같은 상태를 유지하려고 고치지 않았으니, 버전을 올릴 때 해결됐는지 확인한다.
+
+| 파일 | 문제 | 피하는 법 |
+|---|---|---|
+| `media-use/scripts/transcript-cut.mjs` | 원본 길이를 넘기지 않아 마지막 단어 뒤의 화면·음악이 잘린다 | 녹화 편집은 `video-edit-techniques`의 `silence-cuts.mjs`를 쓴다 |
+| `media-use/audio/scripts/wait-bgm.mjs` | 파일이 있기만 하면 준비 완료로 판단한다. 쓰는 중인 파일을 쓸 수 있다 | 렌더 전에 `ffprobe`로 배경음 길이를 확인한다 |
+| `media-use/audio/scripts/carve.mjs` | 내레이션 클립의 시작 위치·길이 자르기를 반영하지 않고 파일 전체를 분석한다 | 잘라 쓴 내레이션에는 쓰지 않거나, 먼저 한 파일로 합친다 |
+
 ## 업데이트 절차
 
 `docs/skill_policy.md`의 "HyperFrames 업데이트" 항목을 따른다.
